@@ -48,6 +48,7 @@ pub async fn log_message(message: String) -> Result<()> {
 /// Outbound events sent by plugins that add support for new devices
 pub mod device_plugin {
 	use super::{RUNTIME, Result};
+	pub use crate::outbound::DeviceRegistration;
 
 	pub async fn register_device(
 		id: String,
@@ -59,6 +60,13 @@ pub mod device_plugin {
 	) -> Result<()> {
 		if let Some(mgr) = RUNTIME.outbound.lock().await.as_mut() {
 			mgr.register_device(id, name, rows, columns, encoders, r#type).await?;
+		}
+		Ok(())
+	}
+
+	pub async fn register_device_with(device: DeviceRegistration) -> Result<()> {
+		if let Some(mgr) = RUNTIME.outbound.lock().await.as_mut() {
+			mgr.register_device_with(device).await?;
 		}
 		Ok(())
 	}
