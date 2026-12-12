@@ -3,6 +3,8 @@ mod misc;
 mod settings;
 mod states;
 
+pub use devices::DeviceRegistration;
+
 use crate::OpenActionResult as Result;
 
 use futures_util::{SinkExt, stream::SplitSink};
